@@ -1,0 +1,10 @@
+{
+  "name": "UP-SETU AI",
+  "short_name": "UP-SETU",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#123b72",
+  "description": "UP-SETU AI civic technology prototype",
+  "icons": []
+}

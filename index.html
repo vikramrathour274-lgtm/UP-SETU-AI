@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b72">
+  <meta name="description" content="UP-SETU AI - नागरिक समस्याओं की रिपोर्टिंग का शुरुआती प्रोटोटाइप">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>UP-SETU AI | Smart Civic Platform</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">सेतु</div><div><strong>UP-SETU AI</strong><small>Smart Civic Platform · Demo</small></div></div>
+  <button id="installBtn" class="outline hidden">ऐप इंस्टॉल करें</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">गोला गोकर्णनाथ से शुरुआत</span>
+    <h1>आपकी समस्या,<br>आपकी आवाज़।</h1>
+    <p>सड़क, नाली, जलभराव, कूड़ा और स्ट्रीट लाइट जैसी सार्वजनिक समस्याओं की रिपोर्ट करें।</p>
+    <div class="hero-note">यह शुरुआती डेमो है। अभी शिकायतें केवल इसी ब्राउज़र में सेव होती हैं; किसी सरकारी विभाग को नहीं भेजी जातीं।</div>
+  </section>
+
+  <nav class="tabs" aria-label="मुख्य सेक्शन">
+    <button class="tab active" data-view="citizen">नागरिक पोर्टल</button>
+    <button class="tab" data-view="admin">Admin डैशबोर्ड</button>
+  </nav>
+
+  <section id="citizenView" class="panel">
+    <div class="section-head"><div><span class="eyebrow">PUBLIC PORTAL</span><h2>नई शिकायत दर्ज करें</h2></div><span class="pill">Demo</span></div>
+    <form id="reportForm">
+      <label>समस्या का प्रकार
+        <select id="category" required>
+          <option value="">चुनें</option>
+          <option>सड़क / गड्ढा</option><option>नाली / जलभराव</option>
+          <option>कूड़ा / सफाई</option><option>स्ट्रीट लाइट</option>
+          <option>पेयजल</option><option>अन्य सार्वजनिक समस्या</option>
+        </select>
+      </label>
+      <label>समस्या का विवरण
+        <textarea id="description" rows="3" maxlength="600" placeholder="समस्या कहाँ है और क्या परेशानी है?" required></textarea>
+      </label>
+      <div class="two">
+        <label>जिला
+          <input id="district" value="लखीमपुर खीरी" required>
+        </label>
+        <label>नगर / क्षेत्र
+          <input id="area" value="गोला गोकर्णनाथ" required>
+        </label>
+      </div>
+      <label>फोटो (वैकल्पिक)
+        <input id="photo" type="file" accept="image/*">
+      </label>
+      <div class="two">
+        <button type="button" id="locationBtn" class="secondary">मेरी लोकेशन जोड़ें</button>
+        <span id="locationStatus" class="muted small">लोकेशन अभी नहीं जोड़ी गई</span>
+      </div>
+      <label>संपर्क जानकारी (वैकल्पिक; डेमो में निजी जानकारी न डालें)
+        <input id="contact" type="text" maxlength="80" placeholder="डेमो में खाली छोड़ें">
+      </label>
+      <button class="primary full" type="submit">डेमो शिकायत सेव करें</button>
+    </form>
+    <div id="formMessage" class="message" role="status"></div>
+    <div class="section-head list-head"><div><span class="eyebrow">LOCAL DEMO RECORDS</span><h2>हाल की शिकायतें</h2></div><button id="refreshBtn" class="outline">रिफ्रेश</button></div>
+    <div id="citizenReports" class="reports"></div>
+  </section>
+
+  <section id="adminView" class="panel hidden">
+    <div class="section-head"><div><span class="eyebrow">ADMIN CONSOLE</span><h2>शिकायत प्रबंधन</h2></div><span class="pill">Demo only</span></div>
+    <div class="warning">यह सार्वजनिक डेमो डैशबोर्ड है, सुरक्षित Admin Login नहीं। इसे असली शिकायतों या निजी डेटा के साथ इस्तेमाल न करें।</div>
+    <div class="stats">
+      <div class="stat"><strong id="totalCount">0</strong><span>कुल शिकायतें</span></div>
+      <div class="stat"><strong id="pendingCount">0</strong><span>लंबित</span></div>
+      <div class="stat"><strong id="resolvedCount">0</strong><span>समाधान दर्ज</span></div>
+    </div>
+    <div class="filters">
+      <select id="statusFilter"><option value="all">सभी स्थितियां</option><option value="प्राप्त">प्राप्त</option><option value="जांच में">जांच में</option><option value="कार्रवाई में">कार्रवाई में</option><option value="समाधान सत्यापित">समाधान सत्यापित</option></select>
+      <button id="exportBtn" class="secondary">CSV डाउनलोड</button>
+    </div>
+    <div id="adminReports" class="reports"></div>
+    <button id="clearDemoBtn" class="danger">सभी डेमो रिकॉर्ड हटाएं</button>
+  </section>
+</main>
+<footer>UP-SETU AI · स्वतंत्र प्रोटोटाइप · सरकारी वेबसाइट नहीं</footer>
+<script src="app.js"></script>
+</body>
+</html>
